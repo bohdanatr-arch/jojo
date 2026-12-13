@@ -1,0 +1,71 @@
+// --- 8. ОБРОБНИКИ ПОДІЙ (МИШКА, ДОТИК, КЛАВІАТУРА, КНОПКИ) ---
+        function setPointerX(clientX) {
+            if (gameState !== 'playing') return;
+            basket.targetX = clientX;
+        }
+
+        let isPointerDown = false;
+        canvas.addEventListener('pointerdown', (e) => {
+            isPointerDown = true;
+            setPointerX(e.clientX);
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (isPointerDown || e.pointerType === 'mouse') {
+                setPointerX(e.clientX);
+            }
+        });
+        window.addEventListener('pointerup', () => {
+            isPointerDown = false;
+        });
+
+        // Додаткова підтримка touchmove для ідеальної плавності на планшетах і смартфонах
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) setPointerX(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) setPointerX(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft'  e.key === 'a'  e.key === 'A'  e.key === 'ф'  e.key === 'Ф') {
+                keys.left = true;
+            }
+            if (e.key === 'ArrowRight'  e.key === 'd'  e.key === 'D'  e.key === 'в'  e.key === 'В') {
+                keys.right = true;
+            }
+        });
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft'  e.key === 'a'  e.key === 'A'  e.key === 'ф'  e.key === 'Ф') {
+                keys.left = false;
+            }
+            if (e.key === 'ArrowRight'  e.key === 'd'  e.key === 'D'  e.key === 'в'  e.key === 'В') {
+                keys.right = false;
+            }
+        });
+
+        startBtn.addEventListener('click', startGame);
+        claimBtn.addEventListener('click', claimPrize);
+        playAgainBtn.addEventListener('click', startGame);
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Надійний запуск ігрового циклу після завантаження сторінки
+        let loopStarted = false;
+        function initApp() {
+            if (loopStarted) return;
+            loopStarted = true;
+            resizeCanvas();
+            lastFrameTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.onload = function () {
+            initApp();
+        };
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            initApp();
+        }
+    </script>
+</body>
+</html>
